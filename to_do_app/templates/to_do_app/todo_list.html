@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My To-Do List</title>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+
+    <!-- Add Task Form -->
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Add a new task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in todos %}
+        <li>
+            {% if task.completed %}
+                <strike>{{ task.title }}</strike>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+
+            <!-- Mark complete / incomplete -->
+            <a href="{% url 'toggle_complete' task.id %}">
+                {% if task.completed %}Undo{% else %}Done{% endif %}
+            </a>
+
+            <!-- Delete -->
+            <a href="{% url 'delete_todo' task.id %}">Delete</a>
+        </li>
+        {% empty %}
+        <li>No tasks yet!</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
